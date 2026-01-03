@@ -1,0 +1,20 @@
+version: '3'
+
+services:
+#  app:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    depends_on:
+#      - postgres
+#    ports:
+#      - '8080:8080'
+  postgres:
+    image: postgres
+    environment:
+      POSTGRES_USER: 'login'
+      POSTGRES_PASSWORD: 'pass'
+      POSTGRES_DB: 'postgres'
+    ports:
+      - '5432:5432'
+
