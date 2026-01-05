@@ -3,9 +3,9 @@ package postgres
 import (
 	"context"
 	"fmt"
+	"log/slog"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/rs/zerolog/log"
 )
 
 type Config struct {
@@ -28,6 +28,7 @@ func New(ctx context.Context, cfg Config) (*Pool, error) {
 		cfg.Host,
 		cfg.DBName,
 	)
+	fmt.Println(dsn)
 
 	poolConfig, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
@@ -39,12 +40,13 @@ func New(ctx context.Context, cfg Config) (*Pool, error) {
 		return nil, fmt.Errorf("pgxpool.NewWithConfig: %w", err)
 	}
 
-	log.Info().Msg("postgres: connected")
+	slog.Info("postgres: connected")
 
 	return &Pool{pool}, nil
 }
 
 func (p *Pool) Close() {
 	p.Pool.Close()
-	log.Info().Msg("postgres: closed")
+
+	slog.Info("postgres: closed")
 }
