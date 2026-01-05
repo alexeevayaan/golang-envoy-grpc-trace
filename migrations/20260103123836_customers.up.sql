@@ -1,0 +1,11 @@
+BEGIN;
+
+CREATE TABLE IF NOT EXISTS customers
+(
+    id UUID PRIMARY KEY,
+    idn TEXT UNIQUE NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT now()
+
+);
+
+COMMIT;
