@@ -1,14 +1,22 @@
 version: '3'
 
 services:
-#  app:
-#    build:
-#      context: .
-#      dockerfile: Dockerfile
-#    depends_on:
-#      - postgres
-#    ports:
-#      - '8080:8080'
+  shipment:
+    build:
+      context: .
+      dockerfile: Dockerfile.shipment
+    depends_on:
+      - postgres
+    ports:
+      - '8080:8080'
+
+  customer:
+    build:
+      context: .
+      dockerfile: Dockerfile.customer
+    depends_on:
+      - postgres
+
   postgres:
     image: postgres
     environment:
@@ -18,3 +26,16 @@ services:
     ports:
       - '5432:5432'
 
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "14250:14250"
+      - "16686:16686"

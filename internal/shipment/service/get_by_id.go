@@ -5,10 +5,14 @@ import (
 	"fmt"
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/dto"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl/tracer"
 	"github.com/google/uuid"
 )
 
 func (s *Service) GetById(ctx context.Context, input dto.GetByIdInput) (dto.GetByIdOutput, error) {
+	ctx, span := tracer.Start(ctx, "service GetById")
+	defer span.End()
+
 	var output dto.GetByIdOutput
 
 	id, err := uuid.Parse(input.ID)

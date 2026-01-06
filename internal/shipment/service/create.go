@@ -6,10 +6,14 @@ import (
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/domain"
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/dto"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl/tracer"
 	"github.com/google/uuid"
 )
 
 func (s *Service) Create(ctx context.Context, input dto.CreateInput) (dto.CreateOutput, error) {
+	ctx, span := tracer.Start(ctx, "service Create")
+	defer span.End()
+
 	var output dto.CreateOutput
 
 	err := input.Validate()

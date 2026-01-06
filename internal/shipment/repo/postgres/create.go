@@ -5,11 +5,15 @@ import (
 	"fmt"
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/domain"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl/tracer"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
 func (p *Postgres) Create(ctx context.Context, s domain.Shipment) (domain.Shipment, error) {
+	ctx, span := tracer.Start(ctx, "repo postgres Create")
+	defer span.End()
+
 	const sql = `INSERT INTO shipments (id, route, price, customer_id) VALUES ($1, $2, $3, $4) RETURNING route, price, status, customer_id, created_at`
 
 	args := []any{

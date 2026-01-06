@@ -5,6 +5,7 @@ import (
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/grpc"
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/httpserver"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl"
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/postgres"
 	"github.com/joho/godotenv"
 	"github.com/kelseyhightower/envconfig"
@@ -21,6 +22,7 @@ type AppShipment struct {
 	Name       string `envconfig:"APP_SHIPMENT_NAME"    required:"true"`
 	Version    string `envconfig:"APP_SHIPMENT_VERSION" required:"true"`
 	HttpServer httpserver.Config
+	OTEL       optl.Config
 }
 
 type Config struct {

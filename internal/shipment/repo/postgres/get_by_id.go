@@ -5,11 +5,15 @@ import (
 	"fmt"
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/shipment/domain"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl/tracer"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
 func (p *Postgres) GetById(ctx context.Context, id uuid.UUID) (domain.Shipment, error) {
+	ctx, span := tracer.Start(ctx, "repo postgres GetById")
+	defer span.End()
+
 	const sql = `SELECT route, price, status, customer_id, created_at FROM shipments WHERE id = $1`
 
 	dto := struct {
