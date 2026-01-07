@@ -8,6 +8,7 @@ import (
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/gen/grpc/customer"
 	v1 "github.com/alexeevayaan/golang-envoy-grpc-trace/internal/customer/repo/grpc/v1"
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/internal/customer/service"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/reflection"
@@ -24,6 +25,7 @@ type Server struct {
 func New(c Config, service *service.Service) (*Server, error) {
 	s := grpc.NewServer(
 		grpc.Creds(insecure.NewCredentials()),
+		grpc.ChainUnaryInterceptor(optl.UnaryServerInterceptor("shipment-service")),
 	)
 
 	reflection.Register(s)

@@ -9,7 +9,6 @@ import (
 
 func (h Handler) GetCustomer(ctx context.Context, r *customer.GetCustomerRequest) (*customer.CustomerResponse, error) {
 	c, err := h.service.GetByIDN(ctx, r.Idn)
-	fmt.Println("abac", r.Idn, err)
 	if err != nil {
 		return nil, fmt.Errorf("h.servic.GetByIDN: %w", err)
 	}

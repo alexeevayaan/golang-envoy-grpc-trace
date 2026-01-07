@@ -51,7 +51,7 @@ func Init(ctx context.Context, appName string, endpoint string) error {
 		propagation.Baggage{}),
 	)
 
-	tracer.Init(otel.Tracer(""))
+	tracer.Init(otel.Tracer(appName))
 
 	return nil
 }

@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/alexeevayaan/golang-envoy-grpc-trace/gen/grpc/customer"
+	"github.com/alexeevayaan/golang-envoy-grpc-trace/pkg/optl"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
@@ -26,6 +27,7 @@ func New(config Config) (*Client, error) {
 	conn, err := grpc.NewClient(net.JoinHostPort(config.Host, config.Port),
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithUnaryInterceptor(timeoutInterceptor),
+		grpc.WithUnaryInterceptor(optl.UnaryClientInterceptor("shipment-service")),
 	)
 	if err != nil {
 		return nil, fmt.Errorf("grpc.NewClient: %w", err)
