@@ -39,3 +39,6 @@ services:
     ports:
       - "14250:14250"
       - "16686:16686"
+
+  envoy:
+    image: envoyproxy/envoy:v1.73-latest
