@@ -77,9 +77,6 @@ static_resources:
 
                         - match:
                             prefix: "/customer.CustomerService/GetCustomer"
-                            headers:
-                              - name: ":method"
-                                exact_match: GET
                           route:
                             cluster: customer_service_cluster
                             timeout: 15s
